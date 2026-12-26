@@ -377,6 +377,28 @@ describe('IBANTools', function() {
       });
     });
 
+    it('with BBAN starting with a dash should return false instead of looping forever', function() {
+      return expect(iban.validateIBAN('FR14-0041010050500013M02606')).to.deep.equal({
+        valid: false,
+        errorCodes: [
+          iban.ValidationErrorsIBAN.WrongBBANFormat,
+          iban.ValidationErrorsIBAN.WrongAccountBankBranchChecksum,
+          iban.ValidationErrorsIBAN.WrongIBANChecksum,
+        ],
+      });
+    });
+
+    it('with Mod 97/10 BBAN starting with a dash should return false instead of looping forever', function() {
+      return expect(iban.validateIBAN('PT50-00201231234567890154')).to.deep.equal({
+        valid: false,
+        errorCodes: [
+          iban.ValidationErrorsIBAN.WrongBBANFormat,
+          iban.ValidationErrorsIBAN.WrongAccountBankBranchChecksum,
+          iban.ValidationErrorsIBAN.WrongIBANChecksum,
+        ],
+      });
+    });
+
     it('with too short IBAN should return false', function() {
       return expect(iban.validateIBAN('SI94BARC102')).to.deep.equal({
         valid: false,
