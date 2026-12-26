@@ -87,5 +87,12 @@
   },
   "resolutions": {
     "source-map": "^0.8.0-beta.0"
+  },
+  "overrides": {
+    "glob": "15.0.15",
+    "minimatch": "11.0.27",
+    "coveralls-next": {
+      "js-yaml": "4.3.3"
+    }
   }
 }
