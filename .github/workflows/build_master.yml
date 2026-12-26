@@ -10,19 +10,19 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [22.x, 24.x, 25.x]
+        # Only non-EOL Node.js release lines: https://github.com/nodejs/Release#release-schedule
+        node-version: ["22", "24", "26"]
+    env:
+      MISE_NODE_VERSION: ${{ matrix.node-version }}
     steps:
-    - uses: actions/checkout@v6
-    - name: Build with Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v6
+    - uses: actions/checkout@v7
+    - name: Set up Node.js ${{ matrix.node-version }} with mise
+      uses: jdx/mise-action@v5
       with:
-        node-version: ${{ matrix.node-version }}
-    - name: Set ENV
-      run: echo "NODE_OPTIONS=--no-experimental-fetch" >> $GITHUB_ENV
+        cache_key: "{{default}}-node${{ matrix.node-version }}"
+    - run: node --version
     - run: npm ci
     - run: npm run test
     - run: npm run coverage
       env:
         COVERALLS_REPO_TOKEN: ${{secrets.COVERALLS_REPO_TOKEN}}
-    - name: Unset ENV
-      run: echo "NODE_OPTIONS=''" >> $GITHUB_ENV
