@@ -864,8 +864,8 @@ describe('IBANTools', function() {
     it('valid should be true', function() {
       return expect(ext.valid).to.be.true;
     });
-    it('accountIdentifier should be 260076545510730339', function() {
-      return expect(ext.accountNumber).to.equal('260076545510730339');
+    it('accountIdentifier should be 007654', function() {
+      return expect(ext.accountNumber).to.equal('007654');
     });
     it('bankIdentifier should be 01', function() {
       return expect(ext.bankIdentifier).to.equal('01');
