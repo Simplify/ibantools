@@ -1003,6 +1003,38 @@ describe('IBANTools', function() {
     });
   });
 
+  describe('When calling extractIBAN() with valid IBAN from Jordan', function() {
+    var ext = iban.extractIBAN('JO94CBJO0010000000000131000302');
+    it('valid should be true', function() {
+      return expect(ext.valid).to.be.true;
+    });
+    it('accountNumber should be 000000000131000302', function() {
+      return expect(ext.accountNumber).to.equal('000000000131000302');
+    });
+    it('bankIdentifier should be CBJO', function() {
+      return expect(ext.bankIdentifier).to.equal('CBJO');
+    });
+    it('branchIdentifier should be 0010', function() {
+      return expect(ext.branchIdentifier).to.equal('0010');
+    });
+  });
+
+  describe('When calling extractIBAN() with valid IBAN from Poland', function() {
+    var ext = iban.extractIBAN('PL61109010140000071219812874');
+    it('valid should be true', function() {
+      return expect(ext.valid).to.be.true;
+    });
+    it('accountNumber should be 0000071219812874', function() {
+      return expect(ext.accountNumber).to.equal('0000071219812874');
+    });
+    it('bankIdentifier should be 10901014', function() {
+      return expect(ext.bankIdentifier).to.equal('10901014');
+    });
+    it('branchIdentifier should be undefined', function() {
+      return expect(ext.branchIdentifier).to.be.undefined;
+    });
+  });
+
   describe('When calling extractIBAN() with valid IBAN from Iceland', function() {
     var ext = iban.extractIBAN('IS140159260076545510730339');
     it('valid should be true', function() {

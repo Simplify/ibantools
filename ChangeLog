@@ -11,6 +11,7 @@
         * Fixed BBAN regexps for DO, GE, IE, PK, PS, TR and VG (#695)
         * Updated country data from SWIFT IBAN Registry Release 103 (September 2026)
         * Added missing SEPA country flags and completed Honduras, Oman and Yemen data
+        * Fixed Jordan and Poland bank and account identifier extraction
 
 2026-12-26  Spoko Dev <spoko.dev@gmail.com>
         * Allowed digits in the Belarus bank identifier (#687)
