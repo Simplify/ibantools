@@ -13,7 +13,7 @@
  * @package Documentation
  * @author Saša Jovanić
  * @module ibantools
- * @version 4.5.4
+ * @version 4.5.5
  * @license MIT or MPL-2.0
  * @preferred
  */
