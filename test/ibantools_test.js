@@ -335,6 +335,30 @@ describe('IBANTools', function() {
     });
   });
 
+  describe('When calling isValidIBAN() with IBAN registry BBAN patterns', function() {
+    it('accepts DO bank codes containing digits', function() {
+      return expect(iban.isValidIBAN('DO711BAN00000001212453611324')).to.be.true;
+    });
+    it('accepts PK account numbers containing letters', function() {
+      return expect(iban.isValidIBAN('PK22SCBL00000011234567AB')).to.be.true;
+    });
+    it('accepts PS account numbers containing letters', function() {
+      return expect(iban.isValidIBAN('PS82PALS00000000040012345670A')).to.be.true;
+    });
+    it('still accepts a valid GE IBAN', function() {
+      return expect(iban.isValidIBAN('GE29NB0000000101904917')).to.be.true;
+    });
+    it('still accepts a valid IE IBAN', function() {
+      return expect(iban.isValidIBAN('IE29AIBK93115212345678')).to.be.true;
+    });
+    it('still accepts a valid TR IBAN', function() {
+      return expect(iban.isValidIBAN('TR330006100519786457841326')).to.be.true;
+    });
+    it('still accepts a valid VG IBAN', function() {
+      return expect(iban.isValidIBAN('VG96VPVG0000012345678901')).to.be.true;
+    });
+  });
+
   describe('When calling validateIBAN()', function() {
     it('with null IBAN should return false', function() {
       return expect(iban.validateIBAN(null)).to.deep.equal({
@@ -682,6 +706,18 @@ describe('IBANTools', function() {
     });
     it('with too short BBAN for country code NO should return false', function() {
       return expect(iban.isValidBBAN('1204317544', 'NO')).to.be.false;
+    });
+    it('with GE BBAN containing digits in the bank identifier should return false', function() {
+      return expect(iban.isValidBBAN('120000000000000000', 'GE')).to.be.false;
+    });
+    it('with IE BBAN containing a digit in the bank identifier should return false', function() {
+      return expect(iban.isValidBBAN('0IBK93115212345678', 'IE')).to.be.false;
+    });
+    it('with TR BBAN containing a letter in the sixth position should return false', function() {
+      return expect(iban.isValidBBAN('00061A0519786457841326', 'TR')).to.be.false;
+    });
+    it('with VG BBAN containing a digit in the bank identifier should return false', function() {
+      return expect(iban.isValidBBAN('0PVG0000012345678901', 'VG')).to.be.false;
     });
   });
 

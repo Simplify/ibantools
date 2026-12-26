@@ -20,6 +20,8 @@ describe('IBANTools package entrypoints', function() {
   });
 
   it('resolves package types for ESM and CommonJS consumers', function() {
+    // Spawning the TypeScript compiler is slower under c8 instrumentation.
+    this.timeout(10000);
     const tsc = fileURLToPath(new URL('../node_modules/typescript/bin/tsc', import.meta.url));
     const tsconfig = fileURLToPath(new URL('./fixtures/package-entrypoints/tsconfig.json', import.meta.url));
     const result = spawnSync(process.execPath, [tsc, '-p', tsconfig, '--noEmit'], { encoding: 'utf8' });

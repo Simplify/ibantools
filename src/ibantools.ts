@@ -1141,7 +1141,7 @@ export const countrySpecs: CountryMapInternal = {
   DM: {},
   DO: {
     chars: 28,
-    bban_regexp: '^[A-Z]{4}[0-9]{20}$',
+    bban_regexp: '^[A-Z0-9]{4}[0-9]{20}$',
     IBANRegistry: true,
     bank_identifier: '0-3',
     account_indentifier: '8-28',
@@ -1229,7 +1229,7 @@ export const countrySpecs: CountryMapInternal = {
   GD: {},
   GE: {
     chars: 22,
-    bban_regexp: '^[A-Z0-9]{2}[0-9]{16}$',
+    bban_regexp: '^[A-Z]{2}[0-9]{16}$',
     IBANRegistry: true,
     bank_identifier: '0-1',
     account_indentifier: '6-22',
@@ -1317,7 +1317,7 @@ export const countrySpecs: CountryMapInternal = {
   ID: {},
   IE: {
     chars: 22,
-    bban_regexp: '^[A-Z0-9]{4}[0-9]{14}$',
+    bban_regexp: '^[A-Z]{4}[0-9]{14}$',
     IBANRegistry: true,
     SEPA: true,
     branch_indentifier: '4-9',
@@ -1605,7 +1605,7 @@ export const countrySpecs: CountryMapInternal = {
   PH: {},
   PK: {
     chars: 24,
-    bban_regexp: '^[A-Z0-9]{4}[0-9]{16}$',
+    bban_regexp: '^[A-Z]{4}[A-Z0-9]{16}$',
     IBANRegistry: true,
     bank_identifier: '0-3',
   },
@@ -1627,7 +1627,7 @@ export const countrySpecs: CountryMapInternal = {
   PR: {},
   PS: {
     chars: 29,
-    bban_regexp: '^[A-Z0-9]{4}[0-9]{21}$',
+    bban_regexp: '^[A-Z]{4}[A-Z0-9]{21}$',
     IBANRegistry: true,
     bank_identifier: '0-3',
     account_indentifier: '17-29',
@@ -1802,7 +1802,7 @@ export const countrySpecs: CountryMapInternal = {
   TO: {},
   TR: {
     chars: 26,
-    bban_regexp: '^[0-9]{5}[A-Z0-9]{17}$',
+    bban_regexp: '^[0-9]{6}[A-Z0-9]{16}$',
     IBANRegistry: true,
     bank_identifier: '0-4',
   },
@@ -1834,7 +1834,7 @@ export const countrySpecs: CountryMapInternal = {
   VE: {},
   VG: {
     chars: 24,
-    bban_regexp: '^[A-Z0-9]{4}[0-9]{16}$',
+    bban_regexp: '^[A-Z]{4}[0-9]{16}$',
     IBANRegistry: true,
     bank_identifier: '0-3',
     account_indentifier: '8-24',
