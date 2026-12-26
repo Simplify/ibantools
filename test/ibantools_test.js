@@ -555,6 +555,9 @@ describe('IBANTools', function() {
     it('with non valid country code XX return false', function() {
       return expect(iban.isSEPACountry('XX')).to.be.false;
     });
+    it('with valid country code RS should return true', function() {
+      return expect(iban.isSEPACountry('RS')).to.be.true;
+    });
   });
 
   describe('When calling extractBIC() with valid BIC ABNANL2A', function() {
@@ -949,6 +952,19 @@ describe('IBANTools', function() {
     });
     it('branchIdentifier should be 01', function() {
       return expect(ext.branchIdentifier).to.equal('01');
+    });
+  });
+
+  describe('When calling extractIBAN() with valid IBAN from Serbia', function() {
+    var ext = iban.extractIBAN('RS35260005601001611379');
+    it('valid should be true', function() {
+      return expect(ext.valid).to.be.true;
+    });
+    it('accountNumber should be 0056010016113', function() {
+      return expect(ext.accountNumber).to.equal('0056010016113');
+    });
+    it('bankIdentifier should be 260', function() {
+      return expect(ext.bankIdentifier).to.equal('260');
     });
   });
 

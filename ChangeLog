@@ -4,6 +4,7 @@
         * Added CommonJS type declarations for package consumers
         * Report coverage only on one file
         * Fixed Iceland account number extraction (#544)
+        * Added Serbia to the SEPA country list and fixed its account number extraction (#685)
 
 2026-12-26  Spoko Dev <spoko.dev@gmail.com>
         * Allowed digits in the Belarus bank identifier (#687)

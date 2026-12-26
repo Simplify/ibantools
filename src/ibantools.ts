@@ -1654,7 +1654,9 @@ export const countrySpecs: CountryMapInternal = {
     bban_regexp: '^[0-9]{18}$',
     bban_validation_func: checkMod9710BBAN,
     IBANRegistry: true,
+    SEPA: true,
     bank_identifier: '0-2',
+    account_indentifier: '7-19',
   },
   RU: {
     chars: 33,
