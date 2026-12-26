@@ -33,6 +33,9 @@ describe('IBANTools', function() {
     it('with valid BY IBAN should return true', function() {
       return expect(iban.isValidIBAN('BY13NBRB3600900000002Z00AB00')).to.be.true;
     });
+    it('with valid BY IBAN whose bank code contains a digit should return true', function() {
+      return expect(iban.isValidIBAN('BY26AKB10100000002966000000A')).to.be.true;
+    });
     it('with valid CR IBAN should return true', function() {
       return expect(iban.isValidIBAN('CR25010200009074883572')).to.be.true;
     });
@@ -552,6 +555,9 @@ describe('IBANTools', function() {
     it('with non valid country code XX return false', function() {
       return expect(iban.isSEPACountry('XX')).to.be.false;
     });
+    it('with valid country code RS should return true', function() {
+      return expect(iban.isSEPACountry('RS')).to.be.true;
+    });
   });
 
   describe('When calling extractBIC() with valid BIC ABNANL2A', function() {
@@ -864,14 +870,101 @@ describe('IBANTools', function() {
     it('valid should be true', function() {
       return expect(ext.valid).to.be.true;
     });
-    it('accountIdentifier should be 260076545510730339', function() {
-      return expect(ext.accountNumber).to.equal('260076545510730339');
+    it('accountIdentifier should be 007654', function() {
+      return expect(ext.accountNumber).to.equal('007654');
     });
     it('bankIdentifier should be 01', function() {
       return expect(ext.bankIdentifier).to.equal('01');
     });
     it('branchIdentifier should be 59', function() {
       return expect(ext.branchIdentifier).to.equal('59');
+    });
+  });
+
+  describe('When calling extractIBAN() with valid IBAN from Ireland', function() {
+    var ext = iban.extractIBAN('IE29AIBK93115212345678');
+    it('valid should be true', function() {
+      return expect(ext.valid).to.be.true;
+    });
+    it('accountNumber should be 12345678', function() {
+      return expect(ext.accountNumber).to.equal('12345678');
+    });
+    it('bankIdentifier should be AIBK', function() {
+      return expect(ext.bankIdentifier).to.equal('AIBK');
+    });
+    it('branchIdentifier should be 931152', function() {
+      return expect(ext.branchIdentifier).to.equal('931152');
+    });
+  });
+
+  describe('When calling extractIBAN() with valid IBAN from Portugal', function() {
+    var ext = iban.extractIBAN('PT50000201231234567890154');
+    it('valid should be true', function() {
+      return expect(ext.valid).to.be.true;
+    });
+    it('accountNumber should be 12345678901', function() {
+      return expect(ext.accountNumber).to.equal('12345678901');
+    });
+    it('bankIdentifier should be 0002', function() {
+      return expect(ext.bankIdentifier).to.equal('0002');
+    });
+  });
+
+  describe('When calling extractIBAN() with valid IBAN from Montenegro', function() {
+    var ext = iban.extractIBAN('ME25505000012345678951');
+    it('valid should be true', function() {
+      return expect(ext.valid).to.be.true;
+    });
+    it('accountNumber should be 0000123456789', function() {
+      return expect(ext.accountNumber).to.equal('0000123456789');
+    });
+    it('bankIdentifier should be 505', function() {
+      return expect(ext.bankIdentifier).to.equal('505');
+    });
+  });
+
+  describe('When calling extractIBAN() with valid IBAN from Mauritius', function() {
+    var ext = iban.extractIBAN('MU17BOMM0101101030300200000MUR');
+    it('valid should be true', function() {
+      return expect(ext.valid).to.be.true;
+    });
+    it('accountNumber should be 101030300200', function() {
+      return expect(ext.accountNumber).to.equal('101030300200');
+    });
+    it('bankIdentifier should be BOMM01', function() {
+      return expect(ext.bankIdentifier).to.equal('BOMM01');
+    });
+    it('branchIdentifier should be 01', function() {
+      return expect(ext.branchIdentifier).to.equal('01');
+    });
+  });
+
+  describe('When calling extractIBAN() with valid IBAN from Seychelles', function() {
+    var ext = iban.extractIBAN('SC18SSCB11010000000000001497USD');
+    it('valid should be true', function() {
+      return expect(ext.valid).to.be.true;
+    });
+    it('accountNumber should be 0000000000001497', function() {
+      return expect(ext.accountNumber).to.equal('0000000000001497');
+    });
+    it('bankIdentifier should be SSCB11', function() {
+      return expect(ext.bankIdentifier).to.equal('SSCB11');
+    });
+    it('branchIdentifier should be 01', function() {
+      return expect(ext.branchIdentifier).to.equal('01');
+    });
+  });
+
+  describe('When calling extractIBAN() with valid IBAN from Serbia', function() {
+    var ext = iban.extractIBAN('RS35260005601001611379');
+    it('valid should be true', function() {
+      return expect(ext.valid).to.be.true;
+    });
+    it('accountNumber should be 0056010016113', function() {
+      return expect(ext.accountNumber).to.equal('0056010016113');
+    });
+    it('bankIdentifier should be 260', function() {
+      return expect(ext.bankIdentifier).to.equal('260');
     });
   });
 

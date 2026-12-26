@@ -5,7 +5,7 @@
 This project adheres to the Contributor Covenant [code of conduct](.github/CODE_OF_CONDUCT.md).
 By participating, you are expected to uphold this code.
 
-* Clone this repo and run `npm install`.
+* Clone this repo, install the Node.js version with mise (`mise install`), and run `npm install`.
 * Write tests for your changes in `test/ibantools_test.js`.
 * Do not write more tests in `karma/ibantoolsSpec.js` unless module have problem with loading using AMD.
 * Write what you did in `ChangeLog` file.

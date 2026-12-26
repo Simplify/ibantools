@@ -93,7 +93,6 @@ export interface ValidateIBANResult {
  * ibantools.validateIBAN("NL91ABNA0417164300");
  * ```
  * ```
- * ```
  * // returns {errorCodes: [], valid: true}
  * ibantools.validateIBAN('CH4431999123000889012');
  * ```
@@ -1052,7 +1051,7 @@ export const countrySpecs: CountryMapInternal = {
   BW: {},
   BY: {
     chars: 28,
-    bban_regexp: '^[A-Z]{4}[0-9]{4}[A-Z0-9]{16}$',
+    bban_regexp: '^[A-Z0-9]{4}[0-9]{4}[A-Z0-9]{16}$',
     IBANRegistry: true,
     bank_identifier: '0-3',
   },
@@ -1322,6 +1321,7 @@ export const countrySpecs: CountryMapInternal = {
     SEPA: true,
     branch_indentifier: '4-9',
     bank_identifier: '0-3',
+    account_indentifier: '14-21',
   },
   IL: {
     chars: 23,
@@ -1352,7 +1352,7 @@ export const countrySpecs: CountryMapInternal = {
     SEPA: true,
     branch_indentifier: '2-3',
     bank_identifier: '0-1',
-    account_indentifier: '8-25'
+    account_indentifier: '10-15'
   },
   IT: {
     chars: 27,
@@ -1474,7 +1474,7 @@ export const countrySpecs: CountryMapInternal = {
     bban_validation_func: checkMod9710BBAN,
     IBANRegistry: true,
     bank_identifier: '0-2',
-    account_indentifier: '4-22',
+    account_indentifier: '7-19',
   },
   MF: {
     chars: 27,
@@ -1536,7 +1536,7 @@ export const countrySpecs: CountryMapInternal = {
     IBANRegistry: true,
     branch_indentifier: '6-7',
     bank_identifier: '0-5',
-    account_indentifier: '0-30',
+    account_indentifier: '12-23',
   },
   MV: {},
   MW: {},
@@ -1638,6 +1638,7 @@ export const countrySpecs: CountryMapInternal = {
     IBANRegistry: true,
     SEPA: true,
     bank_identifier: '0-3',
+    account_indentifier: '12-22',
   },
   PW: {},
   PY: {},
@@ -1666,7 +1667,9 @@ export const countrySpecs: CountryMapInternal = {
     bban_regexp: '^[0-9]{18}$',
     bban_validation_func: checkMod9710BBAN,
     IBANRegistry: true,
+    SEPA: true,
     bank_identifier: '0-2',
+    account_indentifier: '7-19',
   },
   RU: {
     chars: 33,
@@ -1691,7 +1694,7 @@ export const countrySpecs: CountryMapInternal = {
     IBANRegistry: true,
     branch_indentifier: '6-7',
     bank_identifier: '0-5',
-    account_indentifier: '12-28',
+    account_indentifier: '12-27',
   },
   SD: {
     chars: 18,
