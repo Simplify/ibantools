@@ -648,6 +648,11 @@ const checkBelgianBBAN = (bban: string): boolean => {
  * @ignore
  */
 const mod9710 = (validationString: string): number => {
+  if (!/^[0-9]+$/.test(validationString)) {
+    // parseInt() would accept a leading '-' as a sign, and the negative
+    // remainder can then repeat forever instead of shrinking the string.
+    return NaN;
+  }
   while (validationString.length > 2) {
     // > Any computer programming language or software package that is used to compute D
     // > mod 97 directly must have the ability to handle integers of more than 30 digits.
