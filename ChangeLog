@@ -12,6 +12,9 @@
 2026-12-26  Spoko Dev <spoko.dev@gmail.com>
         * Allowed digits in the Belarus bank identifier (#687)
 
+2026-09-26  Sasha Mitchell <sash.t.mitchell@gmail.com>
+        * Czech and Slovak account numbers must be divisible by 11
+
 2026-09-05  Yash Budhia <yeshbudhia@gmail.com>
         * Fixed account number extraction for IE, PT, ME, MU and SC (#544)
 
