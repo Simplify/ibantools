@@ -6,10 +6,8 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v6
-    - name: Lint code
-      uses: actions/setup-node@v6
-      with:
-        node-version: 24.x
+    - uses: actions/checkout@v7
+    - name: Set up Node.js with mise
+      uses: jdx/mise-action@v5
     - run: npm ci
     - run: npm run lint

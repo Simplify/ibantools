@@ -18,9 +18,14 @@
   "module": "jsnext/ibantools.js",
   "exports": {
     ".": {
-      "types": "./build/ibantools.d.ts",
-      "import": "./jsnext/ibantools.js",
-      "require": "./build/ibantools.cjs"
+      "import": {
+        "types": "./jsnext/ibantools.d.ts",
+        "default": "./jsnext/ibantools.js"
+      },
+      "require": {
+        "types": "./build/ibantools.d.cts",
+        "default": "./build/ibantools.cjs"
+      }
     }
   },
   "jspm": {
@@ -46,7 +51,7 @@
   },
   "scripts": {
     "build": "npm run build-node && npm run build-bower && npm run build-module",
-    "build-node": "rm -rf build && npx tsc --declaration --target es2017 --module commonjs --outDir ./build/ && cp ./build/ibantools.js ./build/ibantools.cjs",
+    "build-node": "rm -rf build && npx tsc --declaration --target es2017 --module commonjs --outDir ./build/ && cp ./build/ibantools.js ./build/ibantools.cjs && cp ./build/ibantools.d.ts ./build/ibantools.d.cts",
     "build-bower": "rm -rf dist && npx tsc --declaration --target es2017 --module amd --outDir ./dist/",
     "build-module": "rm -rf jsnext && npx tsc --target es2017 --module es2020 --outDir ./jsnext/",
     "test": "npm run build && mocha 'test/**/*.js'",
@@ -62,23 +67,23 @@
   },
   "license": "MIT or MPL-2.0",
   "devDependencies": {
-    "@eslint/eslintrc": "^3.3.5",
+    "@eslint/eslintrc": "^3.3.7",
     "@eslint/js": "^10.0.1",
-    "@typescript-eslint/eslint-plugin": "^8.58",
-    "@typescript-eslint/parser": "^8.58",
-    "c8": "^11.0.0",
-    "chai": "^6.2.2",
-    "coveralls-next": "^6.0.1",
-    "docdash": "^2.0.0",
-    "eslint": "^10.0.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.0.0",
-    "mocha": "^11.0.1",
-    "mocha-lcov-reporter": "^1.2.0",
-    "prettier": "^3.0.3",
-    "requirejs": "^2.3.6",
-    "typedoc": "^0.28.18",
-    "typescript": "^6.0"
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "c8": "^12.0.0",
+    "chai": "^6.3.0",
+    "coveralls-next": "^6.0.2",
+    "docdash": "^2.0.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "mocha": "^12.0.3",
+    "mocha-lcov-reporter": "^1.3.0",
+    "prettier": "^3.10.3",
+    "requirejs": "^2.3.8",
+    "typedoc": "^0.28.20",
+    "typescript": "^6.0.3"
   },
   "resolutions": {
     "source-map": "^0.8.0-beta.0"

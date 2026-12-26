@@ -93,7 +93,6 @@ export interface ValidateIBANResult {
  * ibantools.validateIBAN("NL91ABNA0417164300");
  * ```
  * ```
- * ```
  * // returns {errorCodes: [], valid: true}
  * ibantools.validateIBAN('CH4431999123000889012');
  * ```
@@ -328,6 +327,20 @@ function checkFormatBBAN(bban: string, bformat: string): boolean {
  * Get IBAN in electronic format (no spaces)
  * IBAN validation is not performed.
  * When non-string value for IBAN is provided, returns null.
+ *
+ * Uppercasing is ASCII only, on purpose. String.prototype.toUpperCase()
+ * applies full Unicode case mapping, and several non-ASCII characters map
+ * into A-Z, some of them turning one character into two:
+ *
+ *     'ﬁ'.toUpperCase()  // 'FI'
+ *     'ß'.toUpperCase()  // 'SS'
+ *     'ı'.toUpperCase()  // 'I'
+ *
+ * ISO 13616 permits only digits and the 26 Latin capitals, so a character
+ * outside that set has to survive to be rejected by the country's BBAN
+ * pattern. A Unicode aware uppercase would instead turn it into a string
+ * that passes, and the caller would keep the original input, which no
+ * payment rail can parse.
  * ```
  * // returns "NL91ABNA0417164300"
  * ibantools.electronicFormatIBAN("NL91 ABNA 0417 1643 00");
@@ -337,7 +350,7 @@ export function electronicFormatIBAN(iban?: string): string | null {
   if (typeof iban !== 'string') {
     return null;
   }
-  return iban.replace(/[-\ ]/g, '').toUpperCase();
+  return iban.replace(/[-\ ]/g, '').replace(/[a-z]/g, (char) => char.toUpperCase());
 }
 
 /**
@@ -648,6 +661,11 @@ const checkBelgianBBAN = (bban: string): boolean => {
  * @ignore
  */
 const mod9710 = (validationString: string): number => {
+  if (!/^[0-9]+$/.test(validationString)) {
+    // parseInt() would accept a leading '-' as a sign, and the negative
+    // remainder can then repeat forever instead of shrinking the string.
+    return NaN;
+  }
   while (validationString.length > 2) {
     // > Any computer programming language or software package that is used to compute D
     // > mod 97 directly must have the ability to handle integers of more than 30 digits.
@@ -1034,7 +1052,7 @@ export const countrySpecs: CountryMapInternal = {
   BW: {},
   BY: {
     chars: 28,
-    bban_regexp: '^[A-Z]{4}[0-9]{4}[A-Z0-9]{16}$',
+    bban_regexp: '^[A-Z0-9]{4}[0-9]{4}[A-Z0-9]{16}$',
     IBANRegistry: true,
     bank_identifier: '0-3',
   },
@@ -1304,6 +1322,7 @@ export const countrySpecs: CountryMapInternal = {
     SEPA: true,
     branch_indentifier: '4-9',
     bank_identifier: '0-3',
+    account_indentifier: '14-21',
   },
   IL: {
     chars: 23,
@@ -1334,7 +1353,7 @@ export const countrySpecs: CountryMapInternal = {
     SEPA: true,
     branch_indentifier: '2-3',
     bank_identifier: '0-1',
-    account_indentifier: '8-25'
+    account_indentifier: '10-15'
   },
   IT: {
     chars: 27,
@@ -1456,7 +1475,7 @@ export const countrySpecs: CountryMapInternal = {
     bban_validation_func: checkMod9710BBAN,
     IBANRegistry: true,
     bank_identifier: '0-2',
-    account_indentifier: '4-22',
+    account_indentifier: '7-19',
   },
   MF: {
     chars: 27,
@@ -1518,7 +1537,7 @@ export const countrySpecs: CountryMapInternal = {
     IBANRegistry: true,
     branch_indentifier: '6-7',
     bank_identifier: '0-5',
-    account_indentifier: '0-30',
+    account_indentifier: '12-23',
   },
   MV: {},
   MW: {},
@@ -1620,6 +1639,7 @@ export const countrySpecs: CountryMapInternal = {
     IBANRegistry: true,
     SEPA: true,
     bank_identifier: '0-3',
+    account_indentifier: '12-22',
   },
   PW: {},
   PY: {},
@@ -1648,7 +1668,9 @@ export const countrySpecs: CountryMapInternal = {
     bban_regexp: '^[0-9]{18}$',
     bban_validation_func: checkMod9710BBAN,
     IBANRegistry: true,
+    SEPA: true,
     bank_identifier: '0-2',
+    account_indentifier: '7-19',
   },
   RU: {
     chars: 33,
@@ -1673,7 +1695,7 @@ export const countrySpecs: CountryMapInternal = {
     IBANRegistry: true,
     branch_indentifier: '6-7',
     bank_identifier: '0-5',
-    account_indentifier: '12-28',
+    account_indentifier: '12-27',
   },
   SD: {
     chars: 18,
