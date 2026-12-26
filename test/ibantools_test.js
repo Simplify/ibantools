@@ -345,6 +345,9 @@ describe('IBANTools', function() {
     it('accepts PS account numbers containing letters', function() {
       return expect(iban.isValidIBAN('PS82PALS00000000040012345670A')).to.be.true;
     });
+    it('accepts the updated BR BBAN structure', function() {
+      return expect(iban.isValidIBAN('BR6699999A03000010009795493C1')).to.be.true;
+    });
     it('still accepts a valid GE IBAN', function() {
       return expect(iban.isValidIBAN('GE29NB0000000101904917')).to.be.true;
     });
@@ -606,6 +609,11 @@ describe('IBANTools', function() {
     });
     it('with valid country code RS should return true', function() {
       return expect(iban.isSEPACountry('RS')).to.be.true;
+    });
+    ['AL', 'AX', 'BL', 'GF', 'GP', 'MD', 'ME', 'MF', 'MK', 'MQ', 'PM', 'RE', 'YT'].forEach(function(countryCode) {
+      it('with newly added SEPA country code ' + countryCode + ' should return true', function() {
+        return expect(iban.isSEPACountry(countryCode)).to.be.true;
+      });
     });
   });
 
@@ -958,11 +966,40 @@ describe('IBANTools', function() {
     it('countryCode should be YE', function() {
       return expect(ext.countryCode).to.equal('YE');
     });
+    it('accountNumber should be 018861234567891234', function() {
+      return expect(ext.accountNumber).to.equal('018861234567891234');
+    });
     it('bankIdentifier should be CBYE', function() {
       return expect(ext.bankIdentifier).to.equal('CBYE');
     });
     it('branchIdentifier should be 0001', function() {
       return expect(ext.branchIdentifier).to.equal('0001');
+    });
+  });
+
+  describe('When calling extractIBAN() with valid IBAN from Honduras', function() {
+    var ext = iban.extractIBAN('HN88CABF00000000000250005469');
+    it('valid should be true', function() {
+      return expect(ext.valid).to.be.true;
+    });
+    it('accountNumber should be 00000000000250005469', function() {
+      return expect(ext.accountNumber).to.equal('00000000000250005469');
+    });
+    it('bankIdentifier should be CABF', function() {
+      return expect(ext.bankIdentifier).to.equal('CABF');
+    });
+  });
+
+  describe('When calling extractIBAN() with valid IBAN from Oman', function() {
+    var ext = iban.extractIBAN('OM810180000001299123456');
+    it('valid should be true', function() {
+      return expect(ext.valid).to.be.true;
+    });
+    it('accountNumber should be 0000001299123456', function() {
+      return expect(ext.accountNumber).to.equal('0000001299123456');
+    });
+    it('bankIdentifier should be 018', function() {
+      return expect(ext.bankIdentifier).to.equal('018');
     });
   });
 
@@ -1203,6 +1240,11 @@ describe('IBANTools', function() {
     });
     it('Country with code AO should return IBANRegistry false', function() {
       return expect(ext.AO.IBANRegistry).to.be.false;
+    });
+    ['BI', 'BL', 'DJ', 'FK', 'HN'].forEach(function(countryCode) {
+      it('Country with code ' + countryCode + ' should return IBANRegistry true', function() {
+        return expect(ext[countryCode].IBANRegistry).to.be.true;
+      });
     });
     it('Country with code NL should return SEPA true', function() {
       return expect(ext.NL.SEPA).to.be.true;
