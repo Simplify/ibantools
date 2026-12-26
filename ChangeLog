@@ -1,6 +1,29 @@
+2026-12-26  Umut Yunus <umutyunus@outlook.com>
+	      * Fixed infinite loop in validateIBAN when BBAN starts with a hyphen (#696)
+
+2026-12-26  Saša Jovanić <sasa@simplify.ba>
+        * Updated CI to use mise and only supported Node.js versions
+        * Upgraded npm packages and GitHub Actions
+        * Added CommonJS type declarations for package consumers
+        * Report coverage only on one file
+        * Fixed Iceland account number extraction (#544)
+        * Added Serbia to the SEPA country list and fixed its account number extraction (#685)
+
+2026-12-26  Spoko Dev <spoko.dev@gmail.com>
+        * Allowed digits in the Belarus bank identifier (#687)
+
 2026-10-20  Oleh Kobeliatskyi <@poputu>
         * Fixed bank identifier extraction for SK, SM, SO, ST, SV, TL, TN, TR, UA, VA, VG and XK
         * Fixed script/builder.rb skipping registry values after a cell that spans two lines
+
+2026-09-26  Sasha Mitchell <sash.t.mitchell@gmail.com>
+        * Czech and Slovak account numbers must be divisible by 11
+
+2026-09-05  Yash Budhia <yeshbudhia@gmail.com>
+        * Fixed account number extraction for IE, PT, ME, MU and SC (#544)
+
+2026-08-26  Emmanuel S. <@kinu01>
+        * Fixed electronicFormatIBAN() mapping non-ASCII characters into A-Z (#690)
 
 2026-04-10  Saša Jovanić <sasa@simplify.ba>
 	      * Version 4.5.4

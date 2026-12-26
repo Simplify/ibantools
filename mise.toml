@@ -1,0 +1,3 @@
+[tools]
+# Default version; the build matrix overrides this for each job.
+node = "24"
