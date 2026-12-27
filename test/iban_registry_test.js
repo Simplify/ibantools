@@ -4,6 +4,7 @@ import { expect } from 'chai';
 import { readFileSync } from 'node:fs';
 import { countrySpecs, extractIBAN, isValidBBAN, isValidIBAN, validateIBAN } from '../jsnext/ibantools.js';
 
+// SWIFT IBAN Registry Release 103 (September 2026).
 const registryExamples = JSON.parse(
   readFileSync(new URL('./fixtures/iban-registry-r103.json', import.meta.url), 'utf8'),
 );

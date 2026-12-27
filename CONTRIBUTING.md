@@ -12,3 +12,7 @@ By participating, you are expected to uphold this code.
 * Before making pull requests run `npm run all`.
 * Make sure that test coverage stays at 100%.
 * Try not to make pull requests with changes in `dist`, `jsnext` or `build` directories.
+
+## Updating country data
+
+Country specifications are maintained manually from the [SWIFT IBAN Registry](https://www.swift.com/standards/data-standards/iban-international-bank-account-number), currently **Release 103 (September 2026)**. When a new release is published, update the definitions in `src/ibantools.ts`, the registry examples fixture, and the related tests.
