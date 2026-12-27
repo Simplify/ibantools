@@ -1093,7 +1093,7 @@ export const countrySpecs: CountryMapInternal = {
   },
   CI: {
     chars: 28,
-    bban_regexp: '^[A-Z]{1}[0-9]{23}$',
+    bban_regexp: '^[A-Z][A-Z0-9][0-9]{22}$',
   },
   CK: {},
   CL: {},

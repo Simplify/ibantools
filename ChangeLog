@@ -1,3 +1,6 @@
+2026-12-27  mislam09 <76901333+mislam09@users.noreply.github.com>
+        * Fixed Ivory Coast (CI) BBAN regexp to accept bank codes that start with two letters
+
 2026-12-27  Saša Jovanić <sasa@simplify.ba>
         * Version 4.5.6
         * Fixed account number extraction definitions for the remaining countries
