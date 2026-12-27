@@ -1,0 +1,625 @@
+[
+  {
+    "code": "AD",
+    "example": "AD1200012030200359100100",
+    "bankIdentifier": "0001",
+    "branchIdentifier": "2030",
+    "accountNumber": "200359100100"
+  },
+  {
+    "code": "AE",
+    "example": "AE070331234567890123456",
+    "bankIdentifier": "033",
+    "branchIdentifier": null,
+    "accountNumber": "1234567890123456"
+  },
+  {
+    "code": "AL",
+    "example": "AL47212110090000000235698741",
+    "bankIdentifier": "212",
+    "branchIdentifier": "11009",
+    "accountNumber": "0000000235698741"
+  },
+  {
+    "code": "AT",
+    "example": "AT611904300234573201",
+    "bankIdentifier": "19043",
+    "branchIdentifier": null,
+    "accountNumber": "00234573201"
+  },
+  {
+    "code": "AZ",
+    "example": "AZ21NABZ00000000137010001944",
+    "bankIdentifier": "NABZ",
+    "branchIdentifier": null,
+    "accountNumber": "00000000137010001944"
+  },
+  {
+    "code": "BA",
+    "example": "BA391290079401028494",
+    "bankIdentifier": "129",
+    "branchIdentifier": "007",
+    "accountNumber": "94010284"
+  },
+  {
+    "code": "BE",
+    "example": "BE68539007547034",
+    "bankIdentifier": "539",
+    "branchIdentifier": null,
+    "accountNumber": "0075470"
+  },
+  {
+    "code": "BG",
+    "example": "BG80BNBG96611020345678",
+    "bankIdentifier": "BNBG",
+    "branchIdentifier": "9661",
+    "accountNumber": "20345678"
+  },
+  {
+    "code": "BH",
+    "example": "BH67BMAG00001299123456",
+    "bankIdentifier": "BMAG",
+    "branchIdentifier": null,
+    "accountNumber": "00001299123456"
+  },
+  {
+    "code": "BI",
+    "example": "BI4210000100010000332045181",
+    "bankIdentifier": "10000",
+    "branchIdentifier": "10001",
+    "accountNumber": "0000332045181"
+  },
+  {
+    "code": "BR",
+    "example": "BR6699999A03000010009795493C1",
+    "bankIdentifier": "99999A03",
+    "branchIdentifier": "00001",
+    "accountNumber": "0009795493"
+  },
+  {
+    "code": "BY",
+    "example": "BY13NBRB3600900000002Z00AB00",
+    "bankIdentifier": "NBRB",
+    "branchIdentifier": null,
+    "accountNumber": "3600900000002Z00AB00"
+  },
+  {
+    "code": "CH",
+    "example": "CH9300762011623852957",
+    "bankIdentifier": "00762",
+    "branchIdentifier": null,
+    "accountNumber": "011623852957"
+  },
+  {
+    "code": "CR",
+    "example": "CR05015202001026284066",
+    "bankIdentifier": "0152",
+    "branchIdentifier": null,
+    "accountNumber": "02001026284066"
+  },
+  {
+    "code": "CY",
+    "example": "CY17002001280000001200527600",
+    "bankIdentifier": "002",
+    "branchIdentifier": "00128",
+    "accountNumber": "0000001200527600"
+  },
+  {
+    "code": "CZ",
+    "example": "CZ6508000000192000145399",
+    "bankIdentifier": "0800",
+    "branchIdentifier": null,
+    "accountNumber": "0000192000145399"
+  },
+  {
+    "code": "DE",
+    "example": "DE89370400440532013000",
+    "bankIdentifier": "37040044",
+    "branchIdentifier": null,
+    "accountNumber": "0532013000"
+  },
+  {
+    "code": "DJ",
+    "example": "DJ2100010000000154000100186",
+    "bankIdentifier": "00010",
+    "branchIdentifier": "00000",
+    "accountNumber": "0154000100186"
+  },
+  {
+    "code": "DK",
+    "example": "DK5000400440116243",
+    "bankIdentifier": "0040",
+    "branchIdentifier": null,
+    "accountNumber": "0440116243"
+  },
+  {
+    "code": "DO",
+    "example": "DO28BAGR00000001212453611324",
+    "bankIdentifier": "BAGR",
+    "branchIdentifier": null,
+    "accountNumber": "00000001212453611324"
+  },
+  {
+    "code": "EE",
+    "example": "EE382200221020145685",
+    "bankIdentifier": "22",
+    "branchIdentifier": null,
+    "accountNumber": "22102014568"
+  },
+  {
+    "code": "EG",
+    "example": "EG380019000500000000263180002",
+    "bankIdentifier": "0019",
+    "branchIdentifier": "0005",
+    "accountNumber": "00000000263180002"
+  },
+  {
+    "code": "ES",
+    "example": "ES9121000418450200051332",
+    "bankIdentifier": "2100",
+    "branchIdentifier": "0418",
+    "accountNumber": "0200051332"
+  },
+  {
+    "code": "FI",
+    "example": "FI2112345600000785",
+    "bankIdentifier": "123",
+    "branchIdentifier": null,
+    "accountNumber": "4560000078"
+  },
+  {
+    "code": "FK",
+    "example": "FK88SC123456789012",
+    "bankIdentifier": "SC",
+    "branchIdentifier": null,
+    "accountNumber": "123456789012"
+  },
+  {
+    "code": "FO",
+    "example": "FO6264600001631634",
+    "bankIdentifier": "6460",
+    "branchIdentifier": null,
+    "accountNumber": "000163163"
+  },
+  {
+    "code": "FR",
+    "example": "FR1420041010050500013M02606",
+    "bankIdentifier": "20041",
+    "branchIdentifier": "01005",
+    "accountNumber": "0500013M026"
+  },
+  {
+    "code": "GB",
+    "example": "GB29NWBK60161331926819",
+    "bankIdentifier": "NWBK",
+    "branchIdentifier": "601613",
+    "accountNumber": "31926819"
+  },
+  {
+    "code": "GE",
+    "example": "GE29NB0000000101904917",
+    "bankIdentifier": "NB",
+    "branchIdentifier": null,
+    "accountNumber": "0000000101904917"
+  },
+  {
+    "code": "GI",
+    "example": "GI75NWBK000000007099453",
+    "bankIdentifier": "NWBK",
+    "branchIdentifier": null,
+    "accountNumber": "000000007099453"
+  },
+  {
+    "code": "GL",
+    "example": "GL8964710001000206",
+    "bankIdentifier": "6471",
+    "branchIdentifier": null,
+    "accountNumber": "000100020"
+  },
+  {
+    "code": "GR",
+    "example": "GR1601101250000000012300695",
+    "bankIdentifier": "011",
+    "branchIdentifier": "0125",
+    "accountNumber": "0000000012300695"
+  },
+  {
+    "code": "GT",
+    "example": "GT82TRAJ01020000001210029690",
+    "bankIdentifier": "TRAJ",
+    "branchIdentifier": null,
+    "accountNumber": "0000001210029690"
+  },
+  {
+    "code": "HN",
+    "example": "HN88CABF00000000000250005469",
+    "bankIdentifier": "CABF",
+    "branchIdentifier": null,
+    "accountNumber": "00000000000250005469"
+  },
+  {
+    "code": "HR",
+    "example": "HR1210010051863000160",
+    "bankIdentifier": "1001005",
+    "branchIdentifier": null,
+    "accountNumber": "1863000160"
+  },
+  {
+    "code": "HU",
+    "example": "HU42117730161111101800000000",
+    "bankIdentifier": "117",
+    "branchIdentifier": "7301",
+    "accountNumber": "1111101800000000"
+  },
+  {
+    "code": "IE",
+    "example": "IE29AIBK93115212345678",
+    "bankIdentifier": "AIBK",
+    "branchIdentifier": "931152",
+    "accountNumber": "12345678"
+  },
+  {
+    "code": "IL",
+    "example": "IL620108000000099999999",
+    "bankIdentifier": "010",
+    "branchIdentifier": "800",
+    "accountNumber": "0000099999999"
+  },
+  {
+    "code": "IQ",
+    "example": "IQ98NBIQ850123456789012",
+    "bankIdentifier": "NBIQ",
+    "branchIdentifier": "850",
+    "accountNumber": "123456789012"
+  },
+  {
+    "code": "IS",
+    "example": "IS140159260076545510730339",
+    "bankIdentifier": "01",
+    "branchIdentifier": "59",
+    "accountNumber": "007654"
+  },
+  {
+    "code": "IT",
+    "example": "IT60X0542811101000000123456",
+    "bankIdentifier": "05428",
+    "branchIdentifier": "11101",
+    "accountNumber": "000000123456"
+  },
+  {
+    "code": "JO",
+    "example": "JO94CBJO0010000000000131000302",
+    "bankIdentifier": "CBJO",
+    "branchIdentifier": "0010",
+    "accountNumber": "000000000131000302"
+  },
+  {
+    "code": "KW",
+    "example": "KW81CBKU0000000000001234560101",
+    "bankIdentifier": "CBKU",
+    "branchIdentifier": null,
+    "accountNumber": "0000000000001234560101"
+  },
+  {
+    "code": "KZ",
+    "example": "KZ86125KZT5004100100",
+    "bankIdentifier": "125",
+    "branchIdentifier": null,
+    "accountNumber": "KZT5004100100"
+  },
+  {
+    "code": "LB",
+    "example": "LB62099900000001001901229114",
+    "bankIdentifier": "0999",
+    "branchIdentifier": null,
+    "accountNumber": "00000001001901229114"
+  },
+  {
+    "code": "LC",
+    "example": "LC55HEMM000100010012001200023015",
+    "bankIdentifier": "HEMM",
+    "branchIdentifier": null,
+    "accountNumber": "000100010012001200023015"
+  },
+  {
+    "code": "LI",
+    "example": "LI21088100002324013AA",
+    "bankIdentifier": "08810",
+    "branchIdentifier": null,
+    "accountNumber": "0002324013AA"
+  },
+  {
+    "code": "LT",
+    "example": "LT121000011101001000",
+    "bankIdentifier": "10000",
+    "branchIdentifier": null,
+    "accountNumber": "11101001000"
+  },
+  {
+    "code": "LU",
+    "example": "LU280019400644750000",
+    "bankIdentifier": "001",
+    "branchIdentifier": null,
+    "accountNumber": "9400644750000"
+  },
+  {
+    "code": "LV",
+    "example": "LV80BANK0000435195001",
+    "bankIdentifier": "BANK",
+    "branchIdentifier": null,
+    "accountNumber": "0000435195001"
+  },
+  {
+    "code": "LY",
+    "example": "LY83002048000020100120361",
+    "bankIdentifier": "002",
+    "branchIdentifier": "048",
+    "accountNumber": "000020100120361"
+  },
+  {
+    "code": "MC",
+    "example": "MC5811222000010123456789030",
+    "bankIdentifier": "11222",
+    "branchIdentifier": "00001",
+    "accountNumber": "01234567890"
+  },
+  {
+    "code": "MD",
+    "example": "MD24AG000225100013104168",
+    "bankIdentifier": "AG",
+    "branchIdentifier": null,
+    "accountNumber": "000225100013104168"
+  },
+  {
+    "code": "ME",
+    "example": "ME25505000012345678951",
+    "bankIdentifier": "505",
+    "branchIdentifier": null,
+    "accountNumber": "0000123456789"
+  },
+  {
+    "code": "MK",
+    "example": "MK07250120000058984",
+    "bankIdentifier": "250",
+    "branchIdentifier": null,
+    "accountNumber": "1200000589"
+  },
+  {
+    "code": "MN",
+    "example": "MN121234123456789123",
+    "bankIdentifier": "1234",
+    "branchIdentifier": null,
+    "accountNumber": "123456789123"
+  },
+  {
+    "code": "MR",
+    "example": "MR1300020001010000123456753",
+    "bankIdentifier": "00020",
+    "branchIdentifier": "00101",
+    "accountNumber": "00001234567"
+  },
+  {
+    "code": "MT",
+    "example": "MT84MALT011000012345MTLCAST001S",
+    "bankIdentifier": "MALT",
+    "branchIdentifier": "01100",
+    "accountNumber": "0012345MTLCAST001S"
+  },
+  {
+    "code": "MU",
+    "example": "MU17BOMM0101101030300200000MUR",
+    "bankIdentifier": "BOMM01",
+    "branchIdentifier": "01",
+    "accountNumber": "101030300200"
+  },
+  {
+    "code": "NI",
+    "example": "NI45BAPR00000013000003558124",
+    "bankIdentifier": "BAPR",
+    "branchIdentifier": null,
+    "accountNumber": "00000013000003558124"
+  },
+  {
+    "code": "NL",
+    "example": "NL91ABNA0417164300",
+    "bankIdentifier": "ABNA",
+    "branchIdentifier": null,
+    "accountNumber": "0417164300"
+  },
+  {
+    "code": "NO",
+    "example": "NO9386011117947",
+    "bankIdentifier": "8601",
+    "branchIdentifier": null,
+    "accountNumber": "111794"
+  },
+  {
+    "code": "OM",
+    "example": "OM810180000001299123456",
+    "bankIdentifier": "018",
+    "branchIdentifier": null,
+    "accountNumber": "0000001299123456"
+  },
+  {
+    "code": "PK",
+    "example": "PK36SCBL0000001123456702",
+    "bankIdentifier": "SCBL",
+    "branchIdentifier": null,
+    "accountNumber": "0000001123456702"
+  },
+  {
+    "code": "PL",
+    "example": "PL61109010140000071219812874",
+    "bankIdentifier": "10901014",
+    "branchIdentifier": null,
+    "accountNumber": "0000071219812874"
+  },
+  {
+    "code": "PS",
+    "example": "PS92PALS000000000400123456702",
+    "bankIdentifier": "PALS",
+    "branchIdentifier": null,
+    "accountNumber": "000000000400123456702"
+  },
+  {
+    "code": "PT",
+    "example": "PT50000201231234567890154",
+    "bankIdentifier": "0002",
+    "branchIdentifier": null,
+    "accountNumber": "12345678901"
+  },
+  {
+    "code": "QA",
+    "example": "QA58DOHB00001234567890ABCDEFG",
+    "bankIdentifier": "DOHB",
+    "branchIdentifier": null,
+    "accountNumber": "00001234567890ABCDEFG"
+  },
+  {
+    "code": "RO",
+    "example": "RO49AAAA1B31007593840000",
+    "bankIdentifier": "AAAA",
+    "branchIdentifier": null,
+    "accountNumber": "1B31007593840000"
+  },
+  {
+    "code": "RS",
+    "example": "RS35260005601001611379",
+    "bankIdentifier": "260",
+    "branchIdentifier": null,
+    "accountNumber": "0056010016113"
+  },
+  {
+    "code": "RU",
+    "example": "RU0304452522540817810538091310419",
+    "bankIdentifier": "044525225",
+    "branchIdentifier": "40817",
+    "accountNumber": "810538091310419"
+  },
+  {
+    "code": "SA",
+    "example": "SA0380000000608010167519",
+    "bankIdentifier": "80",
+    "branchIdentifier": null,
+    "accountNumber": "000000608010167519"
+  },
+  {
+    "code": "SC",
+    "example": "SC18SSCB11010000000000001497USD",
+    "bankIdentifier": "SSCB11",
+    "branchIdentifier": "01",
+    "accountNumber": "0000000000001497"
+  },
+  {
+    "code": "SD",
+    "example": "SD2129010501234001",
+    "bankIdentifier": "29",
+    "branchIdentifier": null,
+    "accountNumber": "010501234001"
+  },
+  {
+    "code": "SE",
+    "example": "SE4550000000058398257466",
+    "bankIdentifier": "500",
+    "branchIdentifier": null,
+    "accountNumber": "0000005839825746"
+  },
+  {
+    "code": "SI",
+    "example": "SI56263300012039086",
+    "bankIdentifier": "26",
+    "branchIdentifier": "330",
+    "accountNumber": "00120390"
+  },
+  {
+    "code": "SK",
+    "example": "SK3112000000198742637541",
+    "bankIdentifier": "1200",
+    "branchIdentifier": null,
+    "accountNumber": "0000198742637541"
+  },
+  {
+    "code": "SM",
+    "example": "SM86U0322509800000000270100",
+    "bankIdentifier": "03225",
+    "branchIdentifier": "09800",
+    "accountNumber": "000000270100"
+  },
+  {
+    "code": "SO",
+    "example": "SO211000001001000100141",
+    "bankIdentifier": "1000",
+    "branchIdentifier": "001",
+    "accountNumber": "001000100141"
+  },
+  {
+    "code": "ST",
+    "example": "ST23000100010051845310146",
+    "bankIdentifier": "0001",
+    "branchIdentifier": "0001",
+    "accountNumber": "0051845310146"
+  },
+  {
+    "code": "SV",
+    "example": "SV62CENR00000000000000700025",
+    "bankIdentifier": "CENR",
+    "branchIdentifier": null,
+    "accountNumber": "00000000000000700025"
+  },
+  {
+    "code": "TL",
+    "example": "TL380080012345678910157",
+    "bankIdentifier": "008",
+    "branchIdentifier": null,
+    "accountNumber": "00123456789101"
+  },
+  {
+    "code": "TN",
+    "example": "TN5910006035183598478831",
+    "bankIdentifier": "10",
+    "branchIdentifier": "006",
+    "accountNumber": "0351835984788"
+  },
+  {
+    "code": "TR",
+    "example": "TR330006100519786457841326",
+    "bankIdentifier": "00061",
+    "branchIdentifier": null,
+    "accountNumber": "0519786457841326"
+  },
+  {
+    "code": "UA",
+    "example": "UA213223130000026007233566001",
+    "bankIdentifier": "322313",
+    "branchIdentifier": null,
+    "accountNumber": "0000026007233566001"
+  },
+  {
+    "code": "VA",
+    "example": "VA59001123000012345678",
+    "bankIdentifier": "001",
+    "branchIdentifier": null,
+    "accountNumber": "123000012345678"
+  },
+  {
+    "code": "VG",
+    "example": "VG96VPVG0000012345678901",
+    "bankIdentifier": "VPVG",
+    "branchIdentifier": null,
+    "accountNumber": "0000012345678901"
+  },
+  {
+    "code": "XK",
+    "example": "XK051212012345678906",
+    "bankIdentifier": "12",
+    "branchIdentifier": "12",
+    "accountNumber": "0123456789"
+  },
+  {
+    "code": "YE",
+    "example": "YE15CBYE0001018861234567891234",
+    "bankIdentifier": "CBYE",
+    "branchIdentifier": "0001",
+    "accountNumber": "018861234567891234"
+  }
+]

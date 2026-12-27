@@ -767,8 +767,8 @@ describe('IBANTools', function() {
     it('countryCode should be BR', function() {
       return expect(ext.countryCode).to.equal('BR');
     });
-    it('accountNumber should be 0009795493P1', function() {
-      return expect(ext.accountNumber).to.equal('0009795493P1');
+    it('accountNumber should be 0009795493', function() {
+      return expect(ext.accountNumber).to.equal('0009795493');
     });
     it('bankIdentifier should be 00360305', function() {
       return expect(ext.bankIdentifier).to.equal('00360305');
@@ -861,8 +861,8 @@ describe('IBANTools', function() {
     it('countryCode should be UA', function() {
       return expect(ext.countryCode).to.equal('UA');
     });
-    it('accountNumber should be 26007233566001', function() {
-      return expect(ext.accountNumber).to.equal('26007233566001');
+    it('accountNumber should be 0000026007233566001', function() {
+      return expect(ext.accountNumber).to.equal('0000026007233566001');
     });
     it('bankIdentifier should be 322313', function() {
       return expect(ext.bankIdentifier).to.equal('322313');

@@ -13,7 +13,7 @@ define(["require", "exports"], function (require, exports) {
      * @package Documentation
      * @author Saša Jovanić
      * @module ibantools
-     * @version 4.5.5
+     * @version 4.5.6
      * @license MIT or MPL-2.0
      * @preferred
      */
@@ -847,7 +847,14 @@ define(["require", "exports"], function (require, exports) {
         AQ: {},
         AR: {},
         AS: {},
-        AT: { chars: 20, bban_regexp: '^[0-9]{16}$', IBANRegistry: true, SEPA: true, bank_identifier: '0-4' },
+        AT: {
+            chars: 20,
+            bban_regexp: '^[0-9]{16}$',
+            IBANRegistry: true,
+            SEPA: true,
+            bank_identifier: '0-4',
+            account_indentifier: '9-19',
+        },
         AU: {},
         AW: {},
         AX: {
@@ -861,7 +868,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[A-Z]{4}[A-Z0-9]{20}$',
             IBANRegistry: true,
             bank_identifier: '0-3',
-            account_indentifier: '4-28',
+            account_indentifier: '8-27',
         },
         BA: {
             chars: 20,
@@ -870,6 +877,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             branch_indentifier: '3-5',
             bank_identifier: '0-2',
+            account_indentifier: '10-17',
         },
         BB: {},
         BD: {},
@@ -880,7 +888,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-2',
-            account_indentifier: '0-16',
+            account_indentifier: '7-13',
         },
         BF: {
             chars: 28,
@@ -893,6 +901,7 @@ define(["require", "exports"], function (require, exports) {
             SEPA: true,
             branch_indentifier: '4-7',
             bank_identifier: '0-3',
+            account_indentifier: '14-21',
         },
         BH: {
             chars: 22,
@@ -929,7 +938,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             branch_indentifier: '8-12',
             bank_identifier: '0-7',
-            account_indentifier: '17-29',
+            account_indentifier: '17-26',
         },
         BS: {},
         BT: {},
@@ -940,6 +949,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[A-Z0-9]{4}[0-9]{4}[A-Z0-9]{16}$',
             IBANRegistry: true,
             bank_identifier: '0-3',
+            account_indentifier: '8-27',
         },
         BZ: {},
         CA: {},
@@ -959,6 +969,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-4',
+            account_indentifier: '9-20',
         },
         CI: {
             chars: 28,
@@ -999,6 +1010,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-3',
+            account_indentifier: '8-23',
         },
         DE: {
             chars: 22,
@@ -1022,7 +1034,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-3',
-            account_indentifier: '4-18',
+            account_indentifier: '8-17',
         },
         DM: {},
         DO: {
@@ -1044,7 +1056,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-1',
-            account_indentifier: '8-20',
+            account_indentifier: '8-18',
         },
         EG: {
             chars: 29,
@@ -1052,7 +1064,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             branch_indentifier: '4-7',
             bank_identifier: '0-3',
-            account_indentifier: '17-29',
+            account_indentifier: '12-28',
         },
         EH: {},
         ER: {},
@@ -1073,7 +1085,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-2',
-            account_indentifier: '0-0',
+            account_indentifier: '7-16',
         },
         FJ: {},
         FK: {
@@ -1089,7 +1101,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[0-9]{14}$',
             IBANRegistry: true,
             bank_identifier: '0-3',
-            account_indentifier: '4-18',
+            account_indentifier: '8-16',
         },
         FR: {
             chars: 27,
@@ -1112,6 +1124,7 @@ define(["require", "exports"], function (require, exports) {
             SEPA: true,
             branch_indentifier: '4-9',
             bank_identifier: '0-3',
+            account_indentifier: '14-21',
         },
         GD: {},
         GE: {
@@ -1142,7 +1155,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[0-9]{14}$',
             IBANRegistry: true,
             bank_identifier: '0-3',
-            account_indentifier: '4-18',
+            account_indentifier: '8-16',
         },
         GM: {},
         GN: {},
@@ -1163,7 +1176,7 @@ define(["require", "exports"], function (require, exports) {
             SEPA: true,
             branch_indentifier: '3-6',
             bank_identifier: '0-2',
-            account_indentifier: '7-27',
+            account_indentifier: '11-26',
         },
         GS: {},
         GT: {
@@ -1171,7 +1184,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[A-Z0-9]{24}$',
             IBANRegistry: true,
             bank_identifier: '0-3',
-            account_indentifier: '8-28',
+            account_indentifier: '12-27',
         },
         GU: {},
         GW: {
@@ -1195,6 +1208,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-6',
+            account_indentifier: '11-20',
         },
         HT: {},
         HU: {
@@ -1205,6 +1219,7 @@ define(["require", "exports"], function (require, exports) {
             SEPA: true,
             branch_indentifier: '3-6',
             bank_identifier: '0-2',
+            account_indentifier: '12-27',
         },
         ID: {},
         IE: {
@@ -1222,6 +1237,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             branch_indentifier: '3-5',
             bank_identifier: '0-2',
+            account_indentifier: '10-22',
         },
         IM: {},
         IN: {},
@@ -1254,7 +1270,7 @@ define(["require", "exports"], function (require, exports) {
             SEPA: true,
             branch_indentifier: '6-10',
             bank_identifier: '1-5',
-            account_indentifier: '4-27',
+            account_indentifier: '15-26',
         },
         JE: {},
         JM: {},
@@ -1283,7 +1299,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[A-Z]{4}[A-Z0-9]{22}$',
             IBANRegistry: true,
             bank_identifier: '0-3',
-            account_indentifier: '20-30',
+            account_indentifier: '8-29',
         },
         KY: {},
         KZ: {
@@ -1291,7 +1307,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[0-9]{3}[A-Z0-9]{13}$',
             IBANRegistry: true,
             bank_identifier: '0-2',
-            account_indentifier: '0-20',
+            account_indentifier: '7-19',
         },
         LA: {},
         LB: {
@@ -1299,7 +1315,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[0-9]{4}[A-Z0-9]{20}$',
             IBANRegistry: true,
             bank_identifier: '0-3',
-            account_indentifier: '14-28',
+            account_indentifier: '8-27',
         },
         LC: {
             chars: 32,
@@ -1314,17 +1330,26 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-4',
+            account_indentifier: '9-20',
         },
         LK: {},
         LR: {},
         LS: {},
-        LT: { chars: 20, bban_regexp: '^[0-9]{16}$', IBANRegistry: true, SEPA: true, bank_identifier: '0-4' },
+        LT: {
+            chars: 20,
+            bban_regexp: '^[0-9]{16}$',
+            IBANRegistry: true,
+            SEPA: true,
+            bank_identifier: '0-4',
+            account_indentifier: '9-19',
+        },
         LU: {
             chars: 20,
             bban_regexp: '^[0-9]{3}[A-Z0-9]{13}$',
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-2',
+            account_indentifier: '7-19',
         },
         LV: {
             chars: 21,
@@ -1332,7 +1357,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-3',
-            account_indentifier: '0-21',
+            account_indentifier: '8-20',
         },
         LY: {
             chars: 25,
@@ -1354,6 +1379,7 @@ define(["require", "exports"], function (require, exports) {
             SEPA: true,
             branch_indentifier: '5-9',
             bank_identifier: '0-4',
+            account_indentifier: '14-24',
         },
         MD: {
             chars: 24,
@@ -1390,6 +1416,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-2',
+            account_indentifier: '7-16',
         },
         ML: {
             chars: 28,
@@ -1417,7 +1444,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             branch_indentifier: '5-9',
             bank_identifier: '0-4',
-            account_indentifier: '8-26',
+            account_indentifier: '14-24',
         },
         MS: {},
         MT: {
@@ -1427,7 +1454,7 @@ define(["require", "exports"], function (require, exports) {
             SEPA: true,
             branch_indentifier: '4-8',
             bank_identifier: '0-3',
-            account_indentifier: '15-31',
+            account_indentifier: '13-30',
         },
         MU: {
             chars: 30,
@@ -1479,7 +1506,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-3',
-            account_indentifier: '4-15',
+            account_indentifier: '8-13',
         },
         NP: {},
         NR: {},
@@ -1507,6 +1534,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[A-Z]{4}[A-Z0-9]{16}$',
             IBANRegistry: true,
             bank_identifier: '0-3',
+            account_indentifier: '8-23',
         },
         PL: {
             chars: 28,
@@ -1530,7 +1558,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[A-Z]{4}[A-Z0-9]{21}$',
             IBANRegistry: true,
             bank_identifier: '0-3',
-            account_indentifier: '17-29',
+            account_indentifier: '8-28',
         },
         PT: {
             chars: 25,
@@ -1562,7 +1590,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-3',
-            account_indentifier: '0-24',
+            account_indentifier: '8-23',
         },
         RS: {
             chars: 22,
@@ -1579,7 +1607,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             branch_indentifier: '9-13',
             bank_identifier: '0-8',
-            account_indentifier: '13-33',
+            account_indentifier: '18-32',
         },
         RW: {},
         SA: {
@@ -1587,7 +1615,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[0-9]{2}[A-Z0-9]{18}$',
             IBANRegistry: true,
             bank_identifier: '0-1',
-            account_indentifier: '12-24',
+            account_indentifier: '6-23',
         },
         SB: {},
         SC: {
@@ -1605,7 +1633,14 @@ define(["require", "exports"], function (require, exports) {
             bank_identifier: '0-1',
             account_indentifier: '6-18',
         },
-        SE: { chars: 24, bban_regexp: '^[0-9]{20}$', IBANRegistry: true, SEPA: true, bank_identifier: '0-2' },
+        SE: {
+            chars: 24,
+            bban_regexp: '^[0-9]{20}$',
+            IBANRegistry: true,
+            SEPA: true,
+            bank_identifier: '0-2',
+            account_indentifier: '7-22',
+        },
         SG: {},
         SH: {},
         SI: {
@@ -1626,6 +1661,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             SEPA: true,
             bank_identifier: '0-3',
+            account_indentifier: '8-23',
         },
         SL: {},
         SM: {
@@ -1635,6 +1671,7 @@ define(["require", "exports"], function (require, exports) {
             SEPA: true,
             branch_indentifier: '6-10',
             bank_identifier: '1-5',
+            account_indentifier: '15-26',
         },
         SN: {
             chars: 28,
@@ -1656,6 +1693,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             branch_indentifier: '4-7',
             bank_identifier: '0-3',
+            account_indentifier: '12-24',
         },
         SV: {
             chars: 28,
@@ -1689,7 +1727,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[0-9]{19}$',
             IBANRegistry: true,
             bank_identifier: '0-2',
-            account_indentifier: '4-23',
+            account_indentifier: '7-20',
         },
         TM: {},
         TN: {
@@ -1698,7 +1736,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             branch_indentifier: '2-4',
             bank_identifier: '0-1',
-            account_indentifier: '4-24',
+            account_indentifier: '9-21',
         },
         TO: {},
         TR: {
@@ -1706,6 +1744,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[0-9]{6}[A-Z0-9]{16}$',
             IBANRegistry: true,
             bank_identifier: '0-4',
+            account_indentifier: '10-25',
         },
         TT: {},
         TV: {},
@@ -1716,7 +1755,7 @@ define(["require", "exports"], function (require, exports) {
             bban_regexp: '^[0-9]{6}[A-Z0-9]{19}$',
             IBANRegistry: true,
             bank_identifier: '0-5',
-            account_indentifier: '15-29',
+            account_indentifier: '10-28',
         },
         UG: {},
         UM: {},
@@ -1755,7 +1794,7 @@ define(["require", "exports"], function (require, exports) {
             IBANRegistry: true,
             branch_indentifier: '2-3',
             bank_identifier: '0-1',
-            account_indentifier: '4-20',
+            account_indentifier: '8-17',
         },
         YE: {
             chars: 30,
