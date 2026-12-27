@@ -6,10 +6,9 @@
 ![Bower version](https://badge.fury.io/bo/ibantools.svg)
 [![npm version](https://badge.fury.io/js/ibantools.svg)](https://badge.fury.io/js/ibantools)
 [![NPM downloads](https://img.shields.io/npm/dw/ibantools)](https://www.npmjs.com/package/ibantools)
-![Dependents (via libraries.io)](https://img.shields.io/librariesio/dependents/npm/ibantools)
 
-![Build CI](https://github.com/Simplify/ibantools/workflows/Build%20CI%20(Master)/badge.svg?branch=master)
-![ESLint & Prettier CI](https://github.com/Simplify/ibantools/workflows/ESLint%20&%20Prettier/badge.svg?branch=master)
+![Build CI](https://img.shields.io/github/actions/workflow/status/Simplify/ibantools/build_master.yml?branch=master&label=Build%20CI%20%28Master%29)
+![ESLint & Prettier CI](https://img.shields.io/github/actions/workflow/status/Simplify/ibantools/linting.yml?branch=master&label=ESLint%20%26%20Prettier)
 [![Coverage Status](https://coveralls.io/repos/github/Simplify/ibantools/badge.svg?branch=master)](https://coveralls.io/github/Simplify/ibantools?branch=master)
 
 ![GitHub last commit](https://img.shields.io/github/last-commit/Simplify/IBANtools)
@@ -20,7 +19,6 @@
 ![GitHub closed pull requests](https://img.shields.io/github/issues-pr-closed/Simplify/IBANTools)
 
 ![No deps](https://img.shields.io/badge/dependencies-0-brightgreen)
-![dev deps](https://img.shields.io/librariesio/github/Simplify/IBANTools?label=devDependencies)
 
 ## About
 
