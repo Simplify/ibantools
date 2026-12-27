@@ -3,6 +3,7 @@
         * Fixed account number extraction definitions for the remaining countries
         * Added IBAN Registry r103 validation and extraction conformance tests
         * Removed the obsolete registry generator scripts and documented the registry update process
+        * Added AGENTS.md guidance for contributors and coding agents
 
 2026-12-26  Saša Jovanić <sasa@simplify.ba>
 	      * Version 4.5.5
