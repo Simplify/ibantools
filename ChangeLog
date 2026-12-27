@@ -1,3 +1,7 @@
+2026-12-27  juno-kyojin <@juno-kyojin>
+        * Fixed account number extraction for AZ, BE, DK, EE, EG, FI, FO, GL, GR, IT, KW, KZ, LB, LV, MR, MT, PS, RO, SA, TL, TN and XK (#544)
+        * Added account number extraction for AT, BA, BG, BY, CH, CZ, GB, HR, HU, IL, LI, LT, LU, MC, MK, PK, SE, SK, SM, ST and TR
+
 2026-12-26  Saša Jovanić <sasa@simplify.ba>
 	      * Version 4.5.5
 
