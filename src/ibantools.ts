@@ -876,6 +876,26 @@ const checkFrenchBBAN = (bban: string): boolean => {
 };
 
 /**
+ * Italian (IT) and San Marino (SM) BBAN check
+ *
+ * The first character (CIN) is the check letter of the other 22 characters.
+ *
+ * @ignore
+ */
+const checkItalianBBAN = (bban: string): boolean => {
+  // Values for odd positions, by digit (0-9) or letter (A-Z, the first ten are the same as for digits)
+  const oddValues = [1, 0, 5, 7, 9, 13, 15, 17, 19, 21, 2, 4, 18, 20, 11, 3, 6, 8, 12, 14, 16, 10, 22, 25, 24, 23];
+  const toCheck = bban.substring(1);
+  let sum = 0;
+  for (let index = 0; index < toCheck.length; index++) {
+    const code = toCheck.charCodeAt(index);
+    const value = code >= 65 ? code - 65 : code - 48;
+    sum += index % 2 === 0 ? oddValues[value] : value;
+  }
+  return bban.charCodeAt(0) - 65 === sum % 26;
+};
+
+/**
  * Hungarian (HU) BBAN check
  *
  * @ignore
@@ -1386,6 +1406,7 @@ export const countrySpecs: CountryMapInternal = {
   IT: {
     chars: 27,
     bban_regexp: '^[A-Z]{1}[0-9]{10}[A-Z0-9]{12}$',
+    bban_validation_func: checkItalianBBAN,
     IBANRegistry: true,
     SEPA: true,
     branch_indentifier: '6-10',
@@ -1787,6 +1808,7 @@ export const countrySpecs: CountryMapInternal = {
   SM: {
     chars: 27,
     bban_regexp: '^[A-Z]{1}[0-9]{10}[A-Z0-9]{12}$',
+    bban_validation_func: checkItalianBBAN,
     IBANRegistry: true,
     SEPA: true,
     branch_indentifier: '6-10',
