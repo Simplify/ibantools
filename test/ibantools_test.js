@@ -141,6 +141,12 @@ describe('IBANTools', function() {
     it('with valid Ivory Coast IBAN should return true', function() {
       return expect(iban.isValidIBAN('CI77A12312341234123412341234')).to.be.true;
     });
+    it('with valid Ivory Coast IBAN with two-letter bank code prefix should return true', function() {
+      return expect(iban.isValidIBAN('CI93CI0080111301134291200589')).to.be.true;
+    });
+    it('with Ivory Coast IBAN without a letter in the bank code should return false', function() {
+      return expect(iban.isValidIBAN('CI71000080111301134291200589')).to.be.false;
+    });
     it('with valid Madagaskar IBAN should return true', function() {
       return expect(iban.isValidIBAN('MG4012341234123412341234123')).to.be.true;
     });
