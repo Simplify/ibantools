@@ -330,6 +330,10 @@ describe('IBANTools', function() {
     it('with two dots should return false', function() {
       return expect(iban.isValidIBAN('..')).to.be.false;
     });
+    it('with Monaco BBAN containing a character outside the BMP should return false instead of throwing', function() {
+      return expect(iban.validateIBAN('MC58\u{1F600}').valid).to.equal(false);
+    });
+
     it('with too short IBAN should return false', function() {
       return expect(iban.isValidIBAN('SI94BARC102')).to.be.false;
     });
@@ -435,6 +439,17 @@ describe('IBANTools', function() {
 
     it('with Mod 97/10 BBAN starting with a dash should return false instead of looping forever', function() {
       return expect(iban.validateIBAN('PT50-00201231234567890154')).to.deep.equal({
+        valid: false,
+        errorCodes: [
+          iban.ValidationErrorsIBAN.WrongBBANFormat,
+          iban.ValidationErrorsIBAN.WrongAccountBankBranchChecksum,
+          iban.ValidationErrorsIBAN.WrongIBANChecksum,
+        ],
+      });
+    });
+
+    it('with French BBAN containing a character outside the BMP should return false instead of throwing', function() {
+      return expect(iban.validateIBAN('FR76300060000112345678901\u{1F600}')).to.deep.equal({
         valid: false,
         errorCodes: [
           iban.ValidationErrorsIBAN.WrongBBANFormat,

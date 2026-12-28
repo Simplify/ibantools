@@ -820,7 +820,7 @@ const checkEstonianBBAN = (bban: string): boolean => {
 const checkFrenchBBAN = (bban: string): boolean => {
   const stripped = bban.replace(/[\s.]+/g, '');
   const normalized = Array.from(stripped);
-  for (let index = 0; index < stripped.length; index++) {
+  for (let index = 0; index < normalized.length; index++) {
     const c = normalized[index].charCodeAt(0);
     if (c >= 65) {
       switch (c) {
