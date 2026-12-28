@@ -1,3 +1,9 @@
+2026-12-28  Umut Yunus <umutyunus@outlook.com>
+        * Fixed validateIBAN() throwing a TypeError for FR and MC input that contains a character outside the BMP, such as an emoji
+
+2026-12-28  Arda Zeybek <@ardazeybek-dev>
+        * Check the check letter (CIN) of Italian and San Marino BBANs
+
 2026-12-27  mislam09 <76901333+mislam09@users.noreply.github.com>
         * Fixed Ivory Coast (CI) BBAN regexp to accept bank codes that start with two letters
 
