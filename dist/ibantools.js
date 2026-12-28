@@ -13,7 +13,7 @@ define(["require", "exports"], function (require, exports) {
      * @package Documentation
      * @author Saša Jovanić
      * @module ibantools
-     * @version 4.5.6
+     * @version 4.5.7
      * @license MIT or MPL-2.0
      * @preferred
      */
@@ -702,7 +702,7 @@ define(["require", "exports"], function (require, exports) {
     const checkFrenchBBAN = (bban) => {
         const stripped = bban.replace(/[\s.]+/g, '');
         const normalized = Array.from(stripped);
-        for (let index = 0; index < stripped.length; index++) {
+        for (let index = 0; index < normalized.length; index++) {
             const c = normalized[index].charCodeAt(0);
             if (c >= 65) {
                 switch (c) {
@@ -755,6 +755,25 @@ define(["require", "exports"], function (require, exports) {
         }
         const remainder = mod9710(normalized.join(''));
         return remainder === 0;
+    };
+    /**
+     * Italian (IT) and San Marino (SM) BBAN check
+     *
+     * The first character (CIN) is the check letter of the other 22 characters.
+     *
+     * @ignore
+     */
+    const checkItalianBBAN = (bban) => {
+        // Values for odd positions, by digit (0-9) or letter (A-Z, the first ten are the same as for digits)
+        const oddValues = [1, 0, 5, 7, 9, 13, 15, 17, 19, 21, 2, 4, 18, 20, 11, 3, 6, 8, 12, 14, 16, 10, 22, 25, 24, 23];
+        const toCheck = bban.substring(1);
+        let sum = 0;
+        for (let index = 0; index < toCheck.length; index++) {
+            const code = toCheck.charCodeAt(index);
+            const value = code >= 65 ? code - 65 : code - 48;
+            sum += index % 2 === 0 ? oddValues[value] : value;
+        }
+        return bban.charCodeAt(0) - 65 === sum % 26;
     };
     /**
      * Hungarian (HU) BBAN check
@@ -973,7 +992,7 @@ define(["require", "exports"], function (require, exports) {
         },
         CI: {
             chars: 28,
-            bban_regexp: '^[A-Z]{1}[0-9]{23}$',
+            bban_regexp: '^[A-Z][A-Z0-9][0-9]{22}$',
         },
         CK: {},
         CL: {},
@@ -1266,6 +1285,7 @@ define(["require", "exports"], function (require, exports) {
         IT: {
             chars: 27,
             bban_regexp: '^[A-Z]{1}[0-9]{10}[A-Z0-9]{12}$',
+            bban_validation_func: checkItalianBBAN,
             IBANRegistry: true,
             SEPA: true,
             branch_indentifier: '6-10',
@@ -1667,6 +1687,7 @@ define(["require", "exports"], function (require, exports) {
         SM: {
             chars: 27,
             bban_regexp: '^[A-Z]{1}[0-9]{10}[A-Z0-9]{12}$',
+            bban_validation_func: checkItalianBBAN,
             IBANRegistry: true,
             SEPA: true,
             branch_indentifier: '6-10',

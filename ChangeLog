@@ -1,3 +1,6 @@
+2026-12-28  Saša Jovanić <sasa@simplify.ba>
+        * Version 4.5.7
+
 2026-12-28  Umut Yunus <umutyunus@outlook.com>
         * Fixed validateIBAN() throwing a TypeError for FR and MC input that contains a character outside the BMP, such as an emoji
 
