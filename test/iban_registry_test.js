@@ -2,7 +2,14 @@
 
 import { expect } from 'chai';
 import { readFileSync } from 'node:fs';
-import { countrySpecs, extractIBAN, isValidBBAN, isValidIBAN, validateIBAN } from '../jsnext/ibantools.js';
+import {
+  composeIBAN,
+  countrySpecs,
+  extractIBAN,
+  isValidBBAN,
+  isValidIBAN,
+  validateIBAN,
+} from '../jsnext/ibantools.js';
 
 // SWIFT IBAN Registry Release 103 (September 2026).
 const registryExamples = JSON.parse(
@@ -11,12 +18,13 @@ const registryExamples = JSON.parse(
 
 describe('IBAN Registry r103 country examples', function() {
   for (const entry of registryExamples) {
-    it(`validates and extracts ${entry.code}`, function() {
+    it(`validates, extracts, and composes ${entry.code}`, function() {
       const { code, example, bankIdentifier, branchIdentifier, accountNumber } = entry;
 
       expect(isValidIBAN(example)).to.equal(true);
       expect(validateIBAN(example)).to.deep.equal({ valid: true, errorCodes: [] });
       expect(isValidBBAN(example.slice(4), code)).to.equal(true);
+      expect(composeIBAN({ countryCode: code, bban: example.slice(4) })).to.equal(example);
 
       const extracted = extractIBAN(example);
       expect(extracted.valid).to.equal(true);
@@ -49,6 +57,7 @@ describe('Country-specific BBAN validators', function() {
       }
 
       expect(invalidBban, `no invalid candidate found for ${code}`).to.be.a('string');
+      expect(composeIBAN({ countryCode: code, bban: invalidBban })).to.equal(null);
     });
   }
 });
