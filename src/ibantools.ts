@@ -237,23 +237,17 @@ export interface ComposeIBANParams {
  * // returns NL91ABNA0417164300
  * ibantools.composeIBAN({ countryCode: "NL", bban: "ABNA0417164300" });
  * ```
+ * ```
+ * // returns null, the national check digits of the BBAN are wrong
+ * ibantools.composeIBAN({ countryCode: "FR", bban: "20041010050500013M02607" });
+ * ```
  */
 export function composeIBAN(params: ComposeIBANParams): string | null {
   const formated_bban: string = electronicFormatIBAN(params.bban) || '';
   if (params.countryCode === null || params.countryCode === undefined) {
     return null;
   }
-  const spec = countrySpecs[params.countryCode];
-  if (
-    formated_bban !== '' &&
-    spec !== undefined &&
-    spec.chars &&
-    spec.chars !== null &&
-    spec.chars === formated_bban.length + 4 &&
-    spec.bban_regexp &&
-    spec.bban_regexp !== null &&
-    checkFormatBBAN(formated_bban, spec.bban_regexp)
-  ) {
+  if (isValidBBAN(formated_bban, params.countryCode)) {
     const checksom = mod9710Iban(params.countryCode + '00' + formated_bban);
     return params.countryCode + ('0' + (98 - checksom)).slice(-2) + formated_bban;
   }
