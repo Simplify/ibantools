@@ -367,11 +367,7 @@ export function friendlyFormatIBAN(iban?: string, separator?: string): string | 
   if (separator === undefined || separator === null) {
     separator = ' ';
   }
-  const electronic_iban = electronicFormatIBAN(iban);
-  /* istanbul ignore if */
-  if (electronic_iban === null) {
-    return null;
-  }
+  const electronic_iban = electronicFormatIBAN(iban) as string;
   return electronic_iban.replace(/(.{4})(?!$)/g, '$1' + separator);
 }
 
@@ -667,11 +663,7 @@ const mod9710 = (validationString: string): number => {
     // > arbitrary-precision arithmetic or that can handle 219-bit (unsigned) integers
     // https://en.wikipedia.org/wiki/International_Bank_Account_Number#Modulo_operation_on_IBAN
     const part = validationString.slice(0, 6);
-    const partInt = parseInt(part, 10);
-    if (isNaN(partInt)) {
-      return NaN;
-    }
-    validationString = (partInt % 97) + validationString.slice(part.length);
+    validationString = (parseInt(part, 10) % 97) + validationString.slice(part.length);
   }
   return parseInt(validationString, 10) % 97;
 };

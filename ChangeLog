@@ -1,4 +1,7 @@
 2026-12-30  Saša Jovanić <sasa@simplify.ba>
+        * Added validator edge-case tests and reached 100% test coverage
+
+2026-12-30  Saša Jovanić <sasa@simplify.ba>
         * Version 4.5.8
 
 2026-12-30  ScrolListry <@ScrolListry>

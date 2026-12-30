@@ -765,6 +765,25 @@ describe('IBANTools', function() {
     });
   });
 
+  describe('When calling isValidBBAN() with checksum edge cases', function() {
+    [
+      ['NO', '52043175440'], // zero checksum remainder
+      ['BE', '439007547097'], // checking part divisible by 97
+      ['PL', '909010100000071219812874'], // zero checksum remainder
+      ['ES', '00000040100000000000'], // remainder one for bank and branch, zero for account
+      ['EE', '2250221020145680'], // zero checksum remainder
+      ['HU', '117730163111101000000000'], // zero-padded account with zero checksum remainder
+      ['HU', '117730161111101813000000'], // non-zero-padded account with zero checksum remainder
+      ['FR', '2004101005D500013M02600'], // D letter mapping
+      ['FR', '2004101005I500013M02641'], // I letter mapping
+      ['FR', '2004101005R500013M02641'], // R letter mapping
+    ].forEach(function(example) {
+      it('with valid ' + example[0] + ' BBAN ' + example[1] + ' should return true', function() {
+        return expect(iban.isValidBBAN(example[1], example[0])).to.be.true;
+      });
+    });
+  });
+
   describe('When calling composeIBAN()', function() {
     it('with valid country code and valid BBAN should return NL91ABNA0417164300', function() {
       return expect(iban.composeIBAN({ countryCode: 'NL', bban: 'ABNA0417164300' })).to.equal('NL91ABNA0417164300');
@@ -950,6 +969,9 @@ describe('IBANTools', function() {
     });
     it('countryCode should be undefined', function() {
       return expect(ext.countryCode).to.be.undefined;
+    });
+    it('with empty IBAN should return valid false', function() {
+      return expect(iban.extractIBAN('').valid).to.be.false;
     });
   });
 
@@ -1298,6 +1320,14 @@ describe('IBANTools', function() {
       return expect(ext.XX.IBANRegistry).to.be.true;
       return expect(ext.XX.SEPA).to.be.false;
     });
+    it('supports a country specification with only chars defined', function() {
+      iban.countrySpecs.XY = { chars: 24 };
+      try {
+        return expect(iban.validateIBAN('XY0000000000000000000000').valid).to.be.false;
+      } finally {
+        delete iban.countrySpecs.XY;
+      }
+    });
   });
 
   describe('When calling getCountrySpecifications()', function() {
@@ -1360,6 +1390,9 @@ describe('IBANTools', function() {
     });
     it('should return false', function() {
       return expect(iban.isQRIBAN('NL50PSTB0000054322')).to.be.false;
+    });
+    it('should return false when IBAN is undefined', function() {
+      return expect(iban.isQRIBAN(undefined)).to.be.false;
     });
   });
 });
