@@ -1,3 +1,6 @@
+2026-12-30  conorbronsdon <@conorbronsdon>
+        * Check the national check digits of Kosovo and Timor-Leste BBANs
+
 2026-12-30  Saša Jovanić <sasa@simplify.ba>
         * Added validator edge-case tests and reached 100% test coverage
 

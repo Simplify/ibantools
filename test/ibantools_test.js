@@ -267,6 +267,12 @@ describe('IBANTools', function() {
     it('with SM IBAN with a wrong account digit should return false', function() {
       return expect(iban.isValidIBAN('SM59U0322509800000000270101')).to.be.false;
     });
+    it('with XK IBAN with a wrong account digit should return false', function() {
+      return expect(iban.isValidIBAN('XK861212012345678806')).to.be.false;
+    });
+    it('with TL IBAN with a wrong account digit should return false', function() {
+      return expect(iban.isValidIBAN('TL040080012345678911157')).to.be.false;
+    });
     it('with a Czech IBAN whose prefix is not divisible by 11 should return false', function() {
       return expect(iban.isValidIBAN('CZ8008000000612000145399')).to.be.false;
     });
