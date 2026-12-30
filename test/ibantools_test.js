@@ -781,6 +781,17 @@ describe('IBANTools', function() {
     it('with valid country code and invalid BBAN (character count wrong) should return null', function() {
       return expect(iban.composeIBAN({ countryCode: 'NL', bban: 'ABNA04171643000' })).to.be.null;
     });
+    it('with valid country code and valid national check digits should return FR1420041010050500013M02606', function() {
+      return expect(iban.composeIBAN({ countryCode: 'FR', bban: '20041010050500013M02606' })).to.equal(
+        'FR1420041010050500013M02606',
+      );
+    });
+    it('with valid country code and wrong French RIB key should return null', function() {
+      return expect(iban.composeIBAN({ countryCode: 'FR', bban: '20041010050500013M02607' })).to.be.null;
+    });
+    it('with valid country code and wrong Spanish control digits should return null', function() {
+      return expect(iban.composeIBAN({ countryCode: 'ES', bban: '21000418460200051332' })).to.be.null;
+    });
     it('without country codeshould return null', function() {
       return expect(iban.composeIBAN({ bban: 'ABNA04171643000' })).to.be.null;
     });
