@@ -670,7 +670,7 @@ const mod9710 = (validationString: string): number => {
 
 /**
  * Check BBAN based on Mod97/10 calculation for countries that support it:
- * BA, ME, MK, PT, RS, SI
+ * BA, ME, MK, PT, RS, SI, TL, XK
  *
  * @ignore
  */
@@ -1853,6 +1853,7 @@ export const countrySpecs: CountryMapInternal = {
   TL: {
     chars: 23,
     bban_regexp: '^[0-9]{19}$',
+    bban_validation_func: checkMod9710BBAN,
     IBANRegistry: true,
     bank_identifier: '0-2',
     account_indentifier: '7-20',
@@ -1919,6 +1920,7 @@ export const countrySpecs: CountryMapInternal = {
   XK: {
     chars: 20,
     bban_regexp: '^[0-9]{16}$',
+    bban_validation_func: checkMod9710BBAN,
     IBANRegistry: true,
     branch_indentifier: '2-3',
     bank_identifier: '0-1',
