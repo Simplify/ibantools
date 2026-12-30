@@ -120,6 +120,10 @@ export interface ComposeIBANParams {
  * // returns NL91ABNA0417164300
  * ibantools.composeIBAN({ countryCode: "NL", bban: "ABNA0417164300" });
  * ```
+ * ```
+ * // returns null, the national check digits of the BBAN are wrong
+ * ibantools.composeIBAN({ countryCode: "FR", bban: "20041010050500013M02607" });
+ * ```
  */
 export declare function composeIBAN(params: ComposeIBANParams): string | null;
 /**

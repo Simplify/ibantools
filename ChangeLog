@@ -1,3 +1,6 @@
+2026-12-30  Saša Jovanić <sasa@simplify.ba>
+        * Version 4.5.8
+
 2026-12-30  ScrolListry <@ScrolListry>
         * composeIBAN() returns null when the national check digits of the BBAN are wrong
 

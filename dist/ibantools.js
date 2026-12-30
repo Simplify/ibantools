@@ -13,7 +13,7 @@ define(["require", "exports"], function (require, exports) {
      * @package Documentation
      * @author Saša Jovanić
      * @module ibantools
-     * @version 4.5.7
+     * @version 4.5.8
      * @license MIT or MPL-2.0
      * @preferred
      */
@@ -215,21 +215,17 @@ define(["require", "exports"], function (require, exports) {
      * // returns NL91ABNA0417164300
      * ibantools.composeIBAN({ countryCode: "NL", bban: "ABNA0417164300" });
      * ```
+     * ```
+     * // returns null, the national check digits of the BBAN are wrong
+     * ibantools.composeIBAN({ countryCode: "FR", bban: "20041010050500013M02607" });
+     * ```
      */
     function composeIBAN(params) {
         const formated_bban = electronicFormatIBAN(params.bban) || '';
         if (params.countryCode === null || params.countryCode === undefined) {
             return null;
         }
-        const spec = exports.countrySpecs[params.countryCode];
-        if (formated_bban !== '' &&
-            spec !== undefined &&
-            spec.chars &&
-            spec.chars !== null &&
-            spec.chars === formated_bban.length + 4 &&
-            spec.bban_regexp &&
-            spec.bban_regexp !== null &&
-            checkFormatBBAN(formated_bban, spec.bban_regexp)) {
+        if (isValidBBAN(formated_bban, params.countryCode)) {
             const checksom = mod9710Iban(params.countryCode + '00' + formated_bban);
             return params.countryCode + ('0' + (98 - checksom)).slice(-2) + formated_bban;
         }
